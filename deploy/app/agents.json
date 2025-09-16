@@ -1,0 +1,10 @@
+{
+  "agents": [
+    {
+      "id": "WM",
+      "description": "Agent 1",
+      "token": "13334588c95b4d3b8ebe455c252acfaa",
+      "schedule": "1"
+    }
+  ]
+}
