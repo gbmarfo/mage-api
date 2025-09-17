@@ -18,6 +18,9 @@ def read_json_file(file_path: str) -> dict:
     Read a JSON file and return its contents as a dictionary.
     """
     try:
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        file_path = os.path.join(current_dir, file_path)
+        
         with open(file_path, "r", encoding="utf-8") as f:
             return json.load(f)
     except Exception as e:

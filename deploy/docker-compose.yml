@@ -2,10 +2,31 @@ version: '3.8'
 
 services:
   web:
-    build: .
+    build:
+      context: .
+      dockerfile: api.Dockerfile
     container_name: npx_agent_api
     ports:
       - "8000:8000"
     command: ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
     volumes:
       - .:/app
+    depends_on:
+      - magic
+
+  magic:
+    image: mageai/mageai:latest
+    command: mage start ${PROJECT_NAME}
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: mage.Dockerfile
+    environment:
+      USER_CODE_PATH: /home/src/${PROJECT_NAME}
+      ENV: ${ENV}
+    ports:
+      - 6789:6789
+    volumes:
+      - .:/home/src/
+    restart: on-failure:5
